@@ -168,8 +168,7 @@ grupo abeliano de orden 8 las satisfaga.
 
 3. **El θ-link no es un caso especial de un marco general.** Es un objeto
    que no encaja en ninguna categoría, grupo o estructura algebraica
-   conocida. No es que "alguien todavía no lo haya clasificado": es que
-   no hay un marco donde clasificarlo.
+   conocida. No hay un marco donde clasificarlo.
 
 4. **La condición necesaria es correcta pero insuficiente.** "La
    multiplicación no determina la adición" es necesario para que el
