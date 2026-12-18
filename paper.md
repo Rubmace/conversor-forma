@@ -60,29 +60,134 @@ El θ-link de Mochizuki es un conversor de forma:
 Mochizuki lo define explícitamente como "highly noncommutative" (IUT III):
 el Θ-link y el log-link no conmutan entre sí.
 
-## 3. Intento de formalización
+## 3. Definiciones
 
-### 3.1 Espacio de formas
+### 3.1 Forma
 
-Para un conjunto S con multiplicación μ fija:
+Sea $S$ un conjunto finito con una multiplicación
+$\mu: S \times S \to S$ fija (con $0$ como elemento absorbente:
+$\mu(0, x) = \mu(x, 0) = 0$).
 
-$$\mathcal{F}(S, \mu) = \{ \text{estructuras de grupo abeliano } G \text{ sobre } S \text{ compatibles con } \mu \}$$
+Una **forma** sobre $(S, \mu)$ es una operación binaria
+$+: S \times S \to S$ tal que:
 
-Donde "compatible" significa: la distributividad a(x+y) = ax + ay se
-satisface para todo a, x, y ∈ S.
+1. $(S, +)$ es un grupo abeliano.
+2. Distributividad: $\mu(a, x + y) = \mu(a, x) + \mu(a, y)$
+   para todo $a, x, y \in S$.
 
-### 3.2 Métrica tentativa
+La forma se denota $\mathcal{F} = [S, \mu, +]$, la **clase de
+isomorfismo** de la estructura completa. Dos formas $\mathcal{F}_1,
+\mathcal{F}_2$ son **iguales** si existe una biyección
+$\pi: S \to S$ tal que:
 
-Para grupos abelianos G_i, G_j con descomposiciones en factores invariantes
-(a₁, a₂, ...) y (b₁, b₂, ...):
+$$\pi(x +_1 y) = \pi(x) +_2 \pi(y)
+\quad \text{y} \quad
+\pi(\mu(x, y)) = \mu(\pi(x), \pi(y))$$
 
-$$d(G_i, G_j) = \max_k |a_k - b_k|$$
+para todo $x, y \in S$.
 
-### 3.3 Esquema de deformaciones
+> **Nota:** La condición de distributividad acopla la forma al
+> material $\mu$. No toda estructura de grupo abeliano sobre $S$
+> es una forma: solo las compatibles con $\mu$.
 
-El functor de deformaciones Def_{(S,μ)}: Art_k → Set no es representable
-por un esquema formal local cuando μ es trivial (el espacio es un esquema
-discreto, no local). Para μ estándar (anillos), el espacio es un punto.
+**Ejemplo.** Para $S = \{0, 1, 2, 3\}$ con la multiplicación de
+$\mathbb{Z}/4$, hay exactamente 2 formas:
+- $[S, \mu, +_{\mathbb{Z}/4}]$: adición cíclica (grupo $\mathbb{Z}/4$).
+- $[S, \mu, +_{V_4}]$: adición Klein four (grupo $\mathbb{Z}/2 \times \mathbb{Z}/2$).
+
+No son isomorfas (una es cíclica, la otra no), pero ambas satisfacen
+la distributividad con la misma multiplicación.
+
+### 3.2 Espacio de formas
+
+El **espacio de formas** de $(S, \mu)$ es el conjunto:
+
+$$\mathcal{F}(S, \mu) = \{ [S, \mu, +] : + \text{ es una forma sobre } (S, \mu) \}$$
+
+Es decir: el conjunto de todas las clases de isomorfismo de
+estructuras de grupo abeliano sobre $S$ compatibles con $\mu$.
+
+**Métrica.** Para $\mathcal{F}_i, \mathcal{F}_j \in \mathcal{F}(S, \mu)$
+con descomposiciones en factores invariantes $(a_1, \ldots, a_k)$ y
+$(b_1, \ldots, b_k)$:
+
+$$d(\mathcal{F}_i, \mathcal{F}_j) = \max_k |a_k - b_k|$$
+
+### 3.3 Conversión de forma
+
+Una **conversión de forma** sobre $(S, \mu)$ es una triple
+$(\mathcal{F}_1, \Omega, \mathcal{F}_2)$ donde:
+
+- $\mathcal{F}_1, \mathcal{F}_2 \in \mathcal{F}(S, \mu)$ son formas
+  **distintas** ($\mathcal{F}_1 \neq \mathcal{F}_2$).
+- $\Omega$ es un **puente**: un objeto que no es una forma sobre
+  $(S, \mu)$, sino una estructura intermedia que conecta $\mathcal{F}_1$
+  con $\mathcal{F}_2$ preservando $\mu$.
+
+**Axiomas:**
+
+| Axioma | Enunciado |
+|--------|-----------|
+| **Material** | $\Omega$ preserva $\mu$: la proyección $\Omega \to (S, \mu)$ es bien definida. |
+| **No trivialidad** | $\mathcal{F}_1 \neq \mathcal{F}_2$ (no es la identidad). |
+| **No transitividad** | Dadas $(\mathcal{F}_1, \Omega_1, \mathcal{F}_2)$ y $(\mathcal{F}_2, \Omega_2, \mathcal{F}_3)$, no existe en general un $\Omega_3$ tal que $(\mathcal{F}_1, \Omega_3, \mathcal{F}_3)$ sea una conversión válida. La composición no es transitiva. |
+
+**Holonomía.** Dado un loop de conversiones
+$\mathcal{F}_1 \xrightarrow{\Omega_1} \mathcal{F}_2 \xrightarrow{\Omega_2} \cdots
+\xrightarrow{\Omega_n} \mathcal{F}_1$, la **holonomía** es:
+
+$$\text{Hol}(\gamma) = \text{el factor residual al componer } \Omega_1 * \Omega_2 * \cdots * \Omega_n$$
+
+Si $\text{Hol}(\gamma) = \text{id}$, el loop **cierra**. Si
+$\text{Hol}(\gamma) \neq \text{id}$, el loop **no cierra** y el factor
+residual mide la "curvatura" del espacio de formas.
+
+### 3.4 Analogía geométrica
+
+En lenguaje de geometría diferencial, una conversión de forma es
+equivalente a una **conexión en un fibrado** sobre
+$\mathcal{F}(S, \mu)$:
+
+| Geometría diferencial | Conversión de forma |
+|---|---|
+| Fibrado $E \to B$ | Espacio de formas $\mathcal{F}(S, \mu)$ como base |
+| Conexión $\nabla$ | El "puente" $\Omega$ (transporte entre formas) |
+| Transporte paralelo a lo largo de $\gamma$ | "Convertir" la forma $\mathcal{F}_1$ a $\mathcal{F}_2$ a lo largo de un camino |
+| Holonomía $\text{Hol}(\gamma)$ | Factor residual al dar la vuelta al loop |
+| Curvatura $F_\nabla \neq 0$ | No transitividad: el resultado depende del camino |
+| Holonomía trivial | El loop cierra → compatibilidad (9-1) |
+
+En geometría proyectiva estándar, la composición de proyecciones es
+transitiva (la curvatura es cero), así que el "hexágono" siempre cierra.
+El θ-link de Mochizuki **no** es una proyección estándar: es una
+conexión con curvatura no trivial (o no se sabe si lo es). Y esa
+curvatura es exactamente lo que impide demostrar abc.
+
+### 3.5 Relación con IUT
+
+| Nuestro marco | IUT de Mochizuki |
+|---|---|
+| $(S, \mu)$ | Hodge theater con estructura multiplicativa |
+| $\mathcal{F}(S, \mu)$ | Espacio de log-theta-lattices compatibles |
+| Conversión de forma $(\mathcal{F}_1, \Omega, \mathcal{F}_2)$ | θ-link entre dos Hodge theaters |
+| $\Omega$ (puente) | Multiradial representation (Teorema 3.11) |
+| Holonomía del hexágono | Compatibilidad (9-1) |
+| $\text{Hol} = \text{id}$ | "El hexágono cierra" → abc se demuestra |
+| $\text{Hol} \neq \text{id}$ | Factor $j^2$ de Scholze-Stix → abc no sale |
+
+### 3.6 Estado de la definición
+
+La definición de **conversión de forma** (3.3)
+es **tentativa**: no hemos logrado definir $\Omega$ (el puente) en
+términos algebraicos explícitos que no sean circulares. En IUT,
+$\Omega$ es el "log-theta-lattice con indeterminaciones", que es
+exactamente el objeto que nadie ha logrado verificar.
+
+La no transitividad (Axioma 3) es la propiedad que hace que el
+problema sea no trivial. Si la composición fuera transitiva, la
+holonomía de cualquier loop sería automáticamente la identidad, y
+no habría problema. El hecho de que **no** sea transitiva es lo que
+genera el hexágono no cerrado y, con él, la Conjetura ABC.
 
 ## 4. Resultados computacionales
 
